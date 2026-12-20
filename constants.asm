@@ -1,5 +1,9 @@
 #importonce
 
+// Hardware register names for the C64.
+// Started from a constants file found online (original source unknown, see README).
+// KERNAL descriptions: https://sta.c64.org/cbm64krnfunc.html
+
 // Misc - Must be categorized later...
 // and better names welcome...
 .const DEFAULT_IRQ_HANDLER_WITH_CURSOR = $ea31

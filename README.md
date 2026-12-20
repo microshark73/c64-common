@@ -1,0 +1,41 @@
+# c64-common
+
+Shared KickAssembler library for my C64 projects: VIC/CIA/SID/KERNAL register names, IRQ and stable raster macros, pseudocommands, sine table generators.
+
+## Usage
+
+Add this folder as a library directory and import what you need:
+
+```
+java -jar KickAss.jar main.asm -libdir path/to/c64-common
+```
+
+```
+#import "constants.asm"
+#import "pseudocommands.asm"
+```
+
+With VS64, put the path in `project-config.json`: `"includes": ["../common"]`.
+Every file has `#importonce`, so importing a file more than once is safe.
+
+| File | Content |
+|---|---|
+| `constants.asm` | `VIC`, `CIA1`, `CIA2`, `SID`, `KERNAL` register names, IRQ vectors |
+| `pseudocommands.asm` | `:wait`, `:inc16`, `:dec16`, `:mov16`, `:pusha`, `:popa`, `:ack` |
+| `macros.asm`, `irq.asm` | IRQ setup and stabilisation, screen scrolling macros |
+| `raster.asm` | `Stabilize()`: stable raster with a double IRQ |
+| `sine.asm` | `GenerateSine()`, `SineTab()`, `CosineTab()` |
+| `side_border.asm` | `SideBorder()` |
+| `sid.asm` | `DetectVersion()`: 6581 / 8580 detection |
+
+Built with KickAssembler 5.25.
+
+## Credits
+
+- `constants.asm` started from a constants file found online; I no longer know the original source or author. If you recognise it, please open an issue so it can be credited properly.
+- The KERNAL routine descriptions in `constants.asm` follow the list at https://sta.c64.org/cbm64krnfunc.html.
+- `Stabilize()` in `raster.asm` is based on the stable raster routine at https://codebase64.net/doku.php?id=base:stable_raster_routine.
+
+## License
+
+MIT, see `LICENSE`. The credits above apply to the parts they name.
