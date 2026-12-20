@@ -1,6 +1,8 @@
-#importonce 
+#import "constants.asm"
 
-.filenamespace SID
+#importonce
+
+.filenamespace SidTools
 /*
  Returns the SID version in the accumulator
  Use the return value as:
@@ -11,33 +13,33 @@
 start:
 	sei
 	lda #11
-	sta $d011
+	sta VIC.VERTICAL_CONTROL
 
 	lda #$20
-	sta $d40e
-	sta $d40f
-	
+	sta SID.VOICE_3_FREQ_LO
+	sta SID.VOICE_3_FREQ_HI
+
 	lda #%00110001
-	sta $d412
-	
+	sta SID.VOICE_3_CONTROL
+
 	ldx #0
 	stx high
 
 !loop:
-	lda $d41b
+	lda SID.OSCILLATOR_3
 	cmp high
 	bcc ahead
 	sta high
 ahead:
 	dex
 	bne !loop-
-	
+
 	lda #%00110000
-	sta $d412
-	
+	sta SID.VOICE_3_CONTROL
+
 	cli
 	lda #27
-	sta $d011
+	sta VIC.VERTICAL_CONTROL
 	lda high
 	rts
 high: .byte 0
