@@ -22,9 +22,10 @@ Every file has `#importonce`, so importing a file more than once is safe.
 |---|---|
 | `constants.asm` | `VIC`, `CIA1`, `CIA2`, `SID`, `KERNAL` register names, IRQ vectors |
 | `pseudocommands.asm` | `:wait`, `:inc16`, `:dec16`, `:mov16`, `:pusha`, `:popa`, `:ack` |
-| `macros.asm`, `irq.asm` | IRQ setup and stabilisation, screen scrolling macros |
-| `raster.asm` | `Stabilize()`: stable raster with a double IRQ |
+| `macros.asm` | IRQ setup, screen scrolling macros, `AssertSamePage()` |
+| `raster.asm` | `StabilizeIrq()`: stable raster with a double IRQ, `StabilizeLightPen()`: with a light pen latch, no IRQ |
 | `sine.asm` | `GenerateSine()`, `SineTab()`, `CosineTab()` |
+| `bits.asm` | `RotateRight()`, `RotateLeft()`: rotate a byte while assembling |
 | `side_border.asm` | `SideBorder()` |
 | `sid.asm` | `DetectVersion()`: 6581 / 8580 detection |
 
@@ -34,7 +35,7 @@ Built with KickAssembler 5.25.
 
 - `constants.asm` started from a constants file found online; I no longer know the original source or author. If you recognise it, please open an issue so it can be credited properly.
 - The KERNAL routine descriptions in `constants.asm` follow the list at https://sta.c64.org/cbm64krnfunc.html.
-- `Stabilize()` in `raster.asm` is based on the stable raster routine at https://codebase64.net/doku.php?id=base:stable_raster_routine.
+- `StabilizeIrq()` in `raster.asm` is based on the stable raster routine at https://codebase64.net/doku.php?id=base:stable_raster_routine.
 
 ## License
 

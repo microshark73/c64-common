@@ -3,9 +3,15 @@
 #importonce
 .filenamespace raster
 
-#import "pseudocommands.asm"   // :wait
+#import "macros.asm" // AssertSamePage
+#import "pseudocommands.asm" // :wait
 
-.macro @Stabilize() {
+/*
+ Stable raster in a raster IRQ, with a second IRQ on the next line (double IRQ).
+ Needs the KERNAL switched off (the IRQ vector is at $fffe). Call it at the start of the
+ IRQ handler, after saving the registers. Destroys a and x.
+ */
+.macro @StabilizeIrq() {
 // @see http://codebase64.net/doku.php?id=base:stable_raster_routine
 
 	// Raster Stabilizing Code
@@ -79,4 +85,39 @@ wedgeIrq:
 	beq *+2
 
 	// Stable code
+}
+
+/*
+ Stable raster without an IRQ, for code that polls $d012: a light pen latch gives the
+ cycle within the line, and that selects the entry into a NOP slide.
+
+ Before the first use (once, in the init code):
+	lda #$ff
+	sta CIA1.DATA_DIR_B // port B is output, bit 4 is the light pen line
+ and interrupts must be off (sei, no NMI), or they must not hit this code.
+
+ Usage: poll $d012, then a :wait, then this macro. It takes out a jitter of up to 16
+ cycles, but only if all of it falls into one 16 cycle window of the line (the X
+ position is used modulo 128 pixels): set this with the :wait before the macro.
+
+ - Works once per frame: the VIC latches the light pen only once in a frame.
+ - Fire in joystick port 1 or a pressed key can hold the light pen line low.
+ - Leaves $ff in $dc01. Destroys a, keeps x and y.
+ */
+.macro @StabilizeLightPen() {
+	lda #$00
+	sta CIA1.DATA_PORT_B
+	dec CIA1.DATA_PORT_B // $00 -> $ff edge latches the light pen
+	lda VIC.LIGHT_PEN_X
+	lsr
+	lsr
+	lsr
+	bcc !+ // +1 cycle if bit 2 was 0
+!:
+	and #$07
+	sta slideEntry
+	bpl slideEntry: slide // always taken, entry 0-7
+slide:
+	.fill 7, NOP
+	:AssertSamePage(slide, slide + 7, "The slide of StabilizeLightPen")
 }

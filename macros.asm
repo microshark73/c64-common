@@ -3,6 +3,14 @@
 #import "constants.asm"
 #import "pseudocommands.asm"
 
+/*
+ Stops the build if a timed loop or a table crosses a page. Generates no code.
+ first, last: address of the first and the last byte, name: text for the error message
+ */
+.macro AssertSamePage(first, last, name) {
+	.errorif floor(first / $100) != floor(last / $100), name + " crosses a page"
+}
+
 .macro WaitCycles(cycles) {
 	.if (cycles < 2) .error "We could not wait less than 2 cycles"
 	.if (cycles < 8) {
