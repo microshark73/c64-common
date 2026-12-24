@@ -27,6 +27,7 @@ Every file has `#importonce`, so importing a file more than once is safe.
 | `sine.asm` | `GenerateSine()`, `SineTab()`, `CosineTab()` |
 | `bits.asm` | `RotateRight()`, `RotateLeft()`: rotate a byte while assembling |
 | `side_border.asm` | `SideBorder()` |
+| `sequence.asm` | `PtWaitTicks()`, `PtCall()`: scripts that run once per frame and go on where they stopped |
 | `sid.asm` | `DetectVersion()`: 6581 / 8580 detection |
 
 Built with KickAssembler 5.25.
