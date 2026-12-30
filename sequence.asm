@@ -10,7 +10,8 @@
 		jmp pt: again
 	again:
 		PtWaitTicks(pt, 5 * 50)
-		PtCall(pt, fadeIn)
+		PtCall(pt, fadeIn)		// until it is ready
+		PtFrames(pt, 50, slideIn)	// 50 frames
 		jmp again
 	}
 
@@ -74,6 +75,32 @@ address:
 	jsr callback
 	cmp #0
 	bne done
+	rts
+done:
+}
+
+/*
+ An animation of a fixed length: calls callback in frames frames (1-256), with the number
+ of the frame in x (from 0 on), then goes on with the code after the macro in the same
+ frame as the last call. The callback may destroy all registers and returns nothing. It
+ starts from 0 every time, so an animation can be played again.
+ */
+.macro PtFrames(pt, frames, callback) {
+	.errorif frames < 1 || frames > 256, "Frames must be 1-256"
+
+	lda #0
+	sta frame
+	lda #<address
+	sta pt
+	lda #>address
+	sta pt + 1
+address:
+	ldx frame: #0
+	jsr callback
+	inc frame
+	lda frame
+	cmp #<frames
+	beq done
 	rts
 done:
 }
