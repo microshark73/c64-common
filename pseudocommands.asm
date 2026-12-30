@@ -34,11 +34,13 @@
 skip:
 }
 
+// Destroys a.
 .pseudocommand @dec16 arg {
-	dec arg
-	beq skip
+	lda arg
+	bne skip
 	dec _16bitNextArgument(arg)
 skip:
+	dec arg
 }
 
 // dst = dst + src. Returns the high byte in a.
@@ -86,3 +88,4 @@ skip:
 .assert ":wait #$04", {:wait #$04}, {nop; nop}
 .assert ":wait #$05", {:wait #$05}, {bit $ea; nop}
 .assert ":add16 $04:$06", {:add16 $04:$06}, {lda $06; clc; adc $04; sta $06; lda $07; adc $05; sta $07}
+.assert ":dec16 $04", {:dec16 $04}, {lda $04; bne *+4; dec $05; dec $04}
