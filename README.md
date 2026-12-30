@@ -21,7 +21,7 @@ Every file has `#importonce`, so importing a file more than once is safe.
 | File | Content |
 |---|---|
 | `constants.asm` | `VIC`, `CIA1`, `CIA2`, `SID`, `KERNAL` register names, IRQ vectors |
-| `pseudocommands.asm` | `:wait`, `:inc16`, `:dec16`, `:mov16`, `:pusha`, `:popa`, `:ack` |
+| `pseudocommands.asm` | `:wait`, `:inc16`, `:dec16`, `:add16`, `:mov16`, `:pusha`, `:popa`, `:ack` |
 | `macros.asm` | IRQ setup, screen scrolling macros, `AssertSamePage()` |
 | `raster.asm` | `StabilizeIrq()`: stable raster with a double IRQ, `StabilizeLightPen()`: with a light pen latch, no IRQ |
 | `sine.asm` | `GenerateSine()`, `SineTab()`, `CosineTab()` |

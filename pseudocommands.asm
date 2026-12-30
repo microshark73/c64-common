@@ -41,6 +41,17 @@ skip:
 skip:
 }
 
+// dst = dst + src. Returns the high byte in a.
+.pseudocommand @add16 src:dst {
+	lda dst
+	clc
+	adc src
+	sta dst
+	lda _16bitNextArgument(dst)
+	adc _16bitNextArgument(src)
+	sta _16bitNextArgument(dst)
+}
+
 .pseudocommand @mov16 src:dst {
 	lda src
 	sta dst
@@ -74,3 +85,4 @@ skip:
 .assert ":wait #$03", {:wait #$03}, {bit $ea}
 .assert ":wait #$04", {:wait #$04}, {nop; nop}
 .assert ":wait #$05", {:wait #$05}, {bit $ea; nop}
+.assert ":add16 $04:$06", {:add16 $04:$06}, {lda $06; clc; adc $04; sta $06; lda $07; adc $05; sta $07}
