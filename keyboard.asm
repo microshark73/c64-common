@@ -25,8 +25,8 @@ KEY: {
 	.label F6           = $8b
 	.label F7           = $88
 	.label F8           = $8c
-	.label LEFT_ARROW   = $5f // the key left of 1
-	.label UP_ARROW     = $5e
+	.label ARROW_LEFT   = $5f
+	.label ARROW_UP     = $5e
 	.label POUND        = $5c
 	.label SHIFT_POUND  = $a9
 	.label SHIFT_PLUS   = $db
